@@ -1,0 +1,35 @@
+services:
+  portal-booking-app:
+    build: ./portal-booking
+    container_name: portal-booking-app
+    working_dir: /var/www/html
+    volumes:
+      - ./portal-booking:/var/www/html
+    expose:
+      - "9000"
+    depends_on:
+      - portal-booking-db
+
+  portal-booking-nginx:
+    image: nginx:latest
+    container_name: portal-booking-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./portal-booking:/var/www/html
+      - ./portal-booking/docker-compose/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - portal-booking-app
+
+  portal-booking-db:
+    image: mysql:8.0
+    container_name: portal-booking-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: booking_db
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3307:3306"
+    volumes:
+      - portal-booking-dbdata:/var/lib/mysql

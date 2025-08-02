@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  portal-booking-app:
+    build:
+      context: ./portal-booking
+    container_name: portal-booking-app
+    depends_on:
+      - portal-booking-db
+
+  portal-booking-nginx:
+    image: nginx:alpine
+    container_name: portal-booking-nginx
+    depends_on:
+      - portal-booking-app
+
+  portal-booking-db:
+    image: mysql:8
+    container_name: portal-booking-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${PORTAL_BOOKING_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${PORTAL_BOOKING_DB_DATABASE}
+    volumes:
+      - portal-booking-db-data:/var/lib/mysql
+
+  room-service-app:
+    build:
+      context: ./room-service
+    container_name: room-service-app
+    depends_on:
+      - room-service-db
+
+  room-service-nginx:
+    image: nginx:alpine
+    container_name: room-service-nginx
+    depends_on:
+      - room-service-app
+
+  room-service-db:
+    image: mysql:8
+    container_name: room-service-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ROOM_SERVICE_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${ROOM_SERVICE_DB_DATABASE}
+    volumes:
+      - room-service-db-data:/var/lib/mysql
+
+volumes:
+  portal-booking-db-data:
+  room-service-db-data:
