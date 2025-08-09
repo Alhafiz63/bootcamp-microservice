@@ -252,13 +252,36 @@
                 <select name="room_id" id="room_id" required style="width:100%;padding:16px 20px;border:2px solid #e2e8f0;border-radius:12px;font-size:16px;background:rgba(255,255,255,0.8);transition:all 0.3s ease;outline:none;appearance:none;">
                     <option value="" disabled selected>-- Pilih Ruangan --</option>
                     @forelse ($rooms as $room)
-                        <option value="{{ $room['id'] ?? $room['room_id'] ?? '' }}">
+                        <option value="{{ $room['id'] ?? $room['room_id'] ?? '' }}"
+                            data-capacity="{{ $room['capacity'] ?? '' }}"
+                            data-facilities="{{ $room['facilities'] ?? '' }}">
                             {{ $room['name'] ?? $room['nama'] ?? 'Ruangan #' . ($room['id'] ?? $room['room_id'] ?? '') }}
                         </option>
                     @empty
                         <option value="" disabled>Tidak ada ruangan tersedia</option>
                     @endforelse
                 </select>
+            </div>
+
+            <div class="form-group" id="room-details" style="display:none;">
+                <div class="room-card">
+                    <div class="room-card-header">
+                        <span class="room-icon">🏢</span>
+                        <span class="room-title">Detail Ruangan</span>
+                    </div>
+                    <div class="room-card-body">
+                        <div class="room-info">
+                            <span class="info-icon">👥</span>
+                            <span class="info-label">Kapasitas:</span>
+                            <span id="room-capacity" class="info-value"></span>
+                        </div>
+                        <div class="room-info">
+                            <span class="info-icon">🛠️</span>
+                            <span class="info-label">Fasilitas:</span>
+                            <span id="room-facilities" class="info-value"></span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="form-group">
@@ -281,5 +304,78 @@
             </div>
         </form>
     </div>
+    <style>
+        .room-card {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3f4f6 100%);
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(102,126,234,0.08);
+            padding: 24px 20px;
+            margin-bottom: 16px;
+            border: 1.5px solid #cbd5e1;
+            animation: fadeIn 0.5s;
+        }
+        .room-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .room-icon {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        .room-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+        .room-card-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .room-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            color: #374151;
+        }
+        .info-icon {
+            font-size: 20px;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #6366f1;
+        }
+        .info-value {
+            font-weight: 500;
+            color: #1e293b;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <script>
+        const roomSelect = document.getElementById('room_id');
+        const detailsDiv = document.getElementById('room-details');
+        const capacitySpan = document.getElementById('room-capacity');
+        const facilitiesSpan = document.getElementById('room-facilities');
+
+        roomSelect.addEventListener('change', function() {
+            const selected = roomSelect.options[roomSelect.selectedIndex];
+            const capacity = selected.getAttribute('data-capacity');
+            const facilities = selected.getAttribute('data-facilities');
+            if (capacity || facilities) {
+                detailsDiv.style.display = 'block';
+                capacitySpan.textContent = capacity || '-';
+                facilitiesSpan.textContent = facilities || '-';
+            } else {
+                detailsDiv.style.display = 'none';
+                capacitySpan.textContent = '';
+                facilitiesSpan.textContent = '';
+            }
+        });
+    </script>
 </body>
 </html>

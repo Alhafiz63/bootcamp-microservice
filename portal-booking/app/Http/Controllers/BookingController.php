@@ -32,6 +32,37 @@ class BookingController extends Controller
             'end_time' => 'required|date|after_or_equal:start_time',
         ]);
 
+        // Validasi booking bentrok
+        $roomId = $validated['room_id'];
+        $newStart = $validated['start_time'];
+        $newEnd = $validated['end_time'];
+
+        $conflict = \App\Models\Booking::where('room_id', $roomId)
+            ->where(function($query) use ($newStart, $newEnd) {
+                $query->where(function($q) use ($newStart, $newEnd) {
+                    // Waktu mulai baru di antara jadwal lama
+                    $q->where('start_time', '<=', $newStart)
+                      ->where('end_time', '>=', $newStart);
+                })
+                ->orWhere(function($q) use ($newStart, $newEnd) {
+                    // Waktu selesai baru di antara jadwal lama
+                    $q->where('start_time', '<=', $newEnd)
+                      ->where('end_time', '>=', $newEnd);
+                })
+                ->orWhere(function($q) use ($newStart, $newEnd) {
+                    // Jadwal lama berada di dalam jadwal baru
+                    $q->where('start_time', '>=', $newStart)
+                      ->where('end_time', '<=', $newEnd);
+                });
+            })
+            ->exists();
+
+        if ($conflict) {
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['room_id' => 'Ruangan tidak tersedia pada jadwal yang dipilih karena sudah dibooking.']);
+        }
+
         \App\Models\Booking::create($validated);
         return redirect()->route('bookings.index')->with('success', 'Booking berhasil ditambahkan!');
     }

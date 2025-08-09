@@ -8,7 +8,16 @@ use Illuminate\Http\Request;
 class RoomController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * @OA\Get(
+     *     path="/api/rooms",
+     *     summary="Get list of rooms",
+     *     tags={"Rooms"},
+     *     @OA\Response(
+     *         response=200,
+     *         description="List of rooms",
+     *         @OA\JsonContent(type="array", @OA\Items())
+     *     )
+     * )
      */
     public function index()
     {
@@ -17,7 +26,25 @@ class RoomController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * @OA\Post(
+     *     path="/api/rooms",
+     *     summary="Create a new room",
+     *     tags={"Rooms"},
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"name", "capacity"},
+     *             @OA\Property(property="name", type="string", example="Meeting Room A"),
+     *             @OA\Property(property="capacity", type="integer", example=10),
+     *             @OA\Property(property="facilities", type="string", example="Projector, AC")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=201,
+     *         description="Room created",
+     *         @OA\JsonContent()
+     *     )
+     * )
      */
     public function store(Request $request)
     {
@@ -31,7 +58,23 @@ class RoomController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * @OA\Get(
+     *     path="/api/rooms/{id}",
+     *     summary="Get a room by ID",
+     *     tags={"Rooms"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Room ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Room detail",
+     *         @OA\JsonContent()
+     *     )
+     * )
      */
     public function show(Room $room)
     {
@@ -39,7 +82,31 @@ class RoomController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * @OA\Put(
+     *     path="/api/rooms/{id}",
+     *     summary="Update a room",
+     *     tags={"Rooms"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Room ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             @OA\Property(property="name", type="string", example="Meeting Room B"),
+     *             @OA\Property(property="capacity", type="integer", example=20),
+     *             @OA\Property(property="facilities", type="string", example="Whiteboard, AC")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Room updated",
+     *         @OA\JsonContent()
+     *     )
+     * )
      */
     public function update(Request $request, Room $room)
     {
@@ -53,7 +120,23 @@ class RoomController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * @OA\Delete(
+     *     path="/api/rooms/{id}",
+     *     summary="Delete a room",
+     *     tags={"Rooms"},
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="Room ID",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Room deleted",
+     *         @OA\JsonContent(example={"message": "Room deleted successfully"})
+     *     )
+     * )
      */
     public function destroy(Room $room)
     {
