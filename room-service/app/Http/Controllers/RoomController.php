@@ -5,6 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Room;
 use Illuminate\Http\Request;
 
+/**
+ * @OA\SecurityScheme(
+ *     securityScheme="sanctum",
+ *     type="http",
+ *     scheme="bearer",
+ *     bearerFormat="JWT"
+ * )
+ */
 class RoomController extends Controller
 {
     /**
@@ -12,6 +20,7 @@ class RoomController extends Controller
      *     path="/api/rooms",
      *     summary="Get list of rooms",
      *     tags={"Rooms"},
+     *     security={{"sanctum": {}}},
      *     @OA\Response(
      *         response=200,
      *         description="List of rooms",
@@ -30,6 +39,7 @@ class RoomController extends Controller
      *     path="/api/rooms",
      *     summary="Create a new room",
      *     tags={"Rooms"},
+     *     security={{"sanctum": {}}},
      *     @OA\RequestBody(
      *         required=true,
      *         @OA\JsonContent(
@@ -62,6 +72,7 @@ class RoomController extends Controller
      *     path="/api/rooms/{id}",
      *     summary="Get a room by ID",
      *     tags={"Rooms"},
+     *     security={{"sanctum": {}}},
      *     @OA\Parameter(
      *         name="id",
      *         in="path",
@@ -86,6 +97,7 @@ class RoomController extends Controller
      *     path="/api/rooms/{id}",
      *     summary="Update a room",
      *     tags={"Rooms"},
+     *     security={{"sanctum": {}}},
      *     @OA\Parameter(
      *         name="id",
      *         in="path",
@@ -124,6 +136,7 @@ class RoomController extends Controller
      *     path="/api/rooms/{id}",
      *     summary="Delete a room",
      *     tags={"Rooms"},
+     *     security={{"sanctum": {}}},
      *     @OA\Parameter(
      *         name="id",
      *         in="path",
